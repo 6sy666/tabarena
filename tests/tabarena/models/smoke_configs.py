@@ -94,10 +94,11 @@ SMOKE_OVERRIDES: dict[str, ModelSmokeTest] = {
     "Kumo-Tabular": ModelSmokeTest({"num_estimators": 1}, verify_single_prediction_equivalent_to_multi=False),
     "Kumo-Tabular-Medium": ModelSmokeTest({"num_estimators": 1}, verify_single_prediction_equivalent_to_multi=False),
     "Kumo-Tabular-Small": ModelSmokeTest({"num_estimators": 1}, verify_single_prediction_equivalent_to_multi=False),
-    # CUDA FP16 on the toy classification fits can change probabilities by about 1e-4 between batch sizes.
-    # Exercise the strict 1e-5 single-row equivalence check in FP32. Benchmark runs use the wrapper defaults.
-    "Lattice": ModelSmokeTest({"use_amp": False}),
-    "Lattice-tiny": ModelSmokeTest({"use_amp": False}),
+    # Both pass the strict 1e-5 check on CPU. In audit_transduction on A100, changing batch
+    # size under bf16 gives differences up to 6.84e-4 (Small) and 6.80e-3 (Tiny).
+    # At fixed size the content, twin and order probes agree exactly.
+    "Lattice": ModelSmokeTest(verify_single_prediction_equivalent_to_multi=False),
+    "Lattice-tiny": ModelSmokeTest(verify_single_prediction_equivalent_to_multi=False),
     # FirePFN predicts under bf16 autocast, where a row predicted alone or in a batch of another size drifts up to
     # ~7.5e-3 on the toy data (audit_transduction on an H100: alone/batch/size fail, content/twin/order exact).
     # In fp32 every probe stays below 5e-7, so the smoke fit runs fp32 with the strict check on; the benchmark

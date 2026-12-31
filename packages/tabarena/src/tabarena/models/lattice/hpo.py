@@ -10,4 +10,8 @@ def default_config() -> dict:
 
 
 gen_lattice = ConfigGenerator(model_cls=LatticeModel, search_space={}, manual_configs=[default_config()])
-gen_lattice_tiny = ConfigGenerator(model_cls=LatticeTinyModel, search_space={}, manual_configs=[default_config()])
+gen_lattice_tiny = ConfigGenerator(
+    model_cls=LatticeTinyModel,
+    search_space={},
+    manual_configs=[{**default_config(), "n_estimators": LatticeTinyModel.default_n_estimators}],
+)

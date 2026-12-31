@@ -6,7 +6,7 @@ from tabarena.models.lattice.hpo import gen_lattice, gen_lattice_tiny
 from tabarena.models.lattice.model import LatticeModel, LatticeTinyModel
 
 _PIP_EXTRA = (
-    "lattice @ git+https://github.com/hachure-ai/Lattice.git@4ab2558dba4001cb69dfd552ace14358a8af1b7d",
+    "hachure-lattice @ git+https://github.com/hachure-ai/Lattice.git@a92770139d6e2f517902e3d4c8dcacd47f95dcc3",
     "torch==2.14.1",
     "triton==3.8.0; sys_platform == 'linux'",
 )

@@ -178,6 +178,183 @@
     "frozen_on": "2026-12-17",
     "note": "DefaultValidation v2: entities kept apart in grouped and IID folds; GroupContext v3: last value independent of row order at tied times",
     "version": "1"
+   },
+   {
+    "environment": {
+     "autogluon.core": "1.6.3",
+     "autogluon.tabular": "1.6.3",
+     "numpy": "2.5.3"
+    },
+    "fingerprint": "2727c9b9cd11dd2c",
+    "frozen": {
+     "configs": {
+      "count": 2,
+      "sha256": "cf09f0d268003cc70c3d769fa4aa8ad33c8ada0d7fc19f45fd1ed97fc835c7e1"
+     },
+     "default_config": {
+      "ag.refit_hyperparameters": {
+       "kv_cache": true
+      },
+      "kv_cache": false
+     },
+     "kind": "model",
+     "pipeline": {
+      "calibration": {
+       "id": "temperature",
+       "params": {
+        "min_rows": 500
+       },
+       "version": 1
+      },
+      "decision": {
+       "id": "threshold",
+       "params": {
+        "grid": 99,
+        "min_rows": 500
+       },
+       "version": 1
+      },
+      "features": {
+       "id": "feature_steps",
+       "params": {
+        "steps": [
+         [
+          "types",
+          {
+           "id": "types",
+           "params": {
+            "categories": false
+           },
+           "version": 1
+          }
+         ],
+         [
+          "text",
+          {
+           "id": "text_tfidf",
+           "params": {
+            "n_components": 32,
+            "ngram_range": [
+             3,
+             4
+            ]
+           },
+           "version": 1
+          }
+         ],
+         [
+          "datetime",
+          {
+           "id": "datetime_parts",
+           "params": {},
+           "version": 1
+          }
+         ],
+         [
+          "smiles",
+          {
+           "id": "smiles_descriptors",
+           "params": {
+            "blocks": [
+             "rdkit2d",
+             "maccs",
+             "ecfp4"
+            ],
+            "ecfp_size": 1024
+           },
+           "version": 1
+          }
+         ],
+         [
+          "spectrum",
+          {
+           "id": "spectrum_basic",
+           "params": {},
+           "version": 1
+          }
+         ],
+         [
+          "group_context",
+          {
+           "id": "group_context",
+           "params": {
+            "n_top": 50
+           },
+           "version": 3
+          }
+         ]
+        ]
+       },
+       "version": 1
+      },
+      "final": {
+       "id": "auto_final",
+       "params": {},
+       "version": 1
+      },
+      "sampler": {
+       "id": "container_sample",
+       "params": {},
+       "version": 1
+      },
+      "validation": {
+       "id": "default_validation",
+       "params": {
+        "folds": 8,
+        "gap": false,
+        "keep_entities_apart": true,
+        "rare": "drop",
+        "rare_min_rows": 2,
+        "stop_fraction": null,
+        "temporal": "blocked"
+       },
+       "version": 2
+      },
+      "weighting": {
+       "id": "pass_or_resample",
+       "params": {},
+       "version": 1
+      }
+     },
+     "settings": {
+      "can_refit_full": true,
+      "fit_metric": "task",
+      "fits_at_predict": false,
+      "max_cells": null,
+      "max_classes": null,
+      "max_features": null,
+      "max_rows": null,
+      "problem_types": [
+       "binary",
+       "multiclass",
+       "regression"
+      ],
+      "refit_folds": true,
+      "remote": false,
+      "seed_param": "random_state",
+      "seed_per_child": false,
+      "state_growth": "none",
+      "uses_sample_weight": false,
+      "weights": [
+       {
+        "commit": "c5e091638476696c72d1939ba1a9bf0663482a09",
+        "files": [
+         "v1.1/cls.ckpt",
+         "v1.1/reg.ckpt"
+        ],
+        "folder_env": "",
+        "refs": [
+         "main"
+        ],
+        "repo": "hachure-ai/Lattice",
+        "repo_type": "model"
+       }
+      ]
+     }
+    },
+    "frozen_on": "2026-12-31",
+    "note": "Use Lattice 1.1 Small with eight ensemble members.",
+    "version": "2"
    }
   ]
  },
@@ -360,6 +537,184 @@
     "frozen_on": "2026-12-17",
     "note": "DefaultValidation v2: entities kept apart in grouped and IID folds; GroupContext v3: last value independent of row order at tied times",
     "version": "1"
+   },
+   {
+    "environment": {
+     "autogluon.core": "1.6.3",
+     "autogluon.tabular": "1.6.3",
+     "numpy": "2.5.3"
+    },
+    "fingerprint": "791575237b68a82b",
+    "frozen": {
+     "configs": {
+      "count": 2,
+      "sha256": "fb3ec3fe319f65307a98d843ffe3e92cd751cd726c55d2030c5d4f9b18e8c5ec"
+     },
+     "default_config": {
+      "ag.refit_hyperparameters": {
+       "kv_cache": true
+      },
+      "kv_cache": false,
+      "n_estimators": 4
+     },
+     "kind": "model",
+     "pipeline": {
+      "calibration": {
+       "id": "temperature",
+       "params": {
+        "min_rows": 500
+       },
+       "version": 1
+      },
+      "decision": {
+       "id": "threshold",
+       "params": {
+        "grid": 99,
+        "min_rows": 500
+       },
+       "version": 1
+      },
+      "features": {
+       "id": "feature_steps",
+       "params": {
+        "steps": [
+         [
+          "types",
+          {
+           "id": "types",
+           "params": {
+            "categories": false
+           },
+           "version": 1
+          }
+         ],
+         [
+          "text",
+          {
+           "id": "text_tfidf",
+           "params": {
+            "n_components": 32,
+            "ngram_range": [
+             3,
+             4
+            ]
+           },
+           "version": 1
+          }
+         ],
+         [
+          "datetime",
+          {
+           "id": "datetime_parts",
+           "params": {},
+           "version": 1
+          }
+         ],
+         [
+          "smiles",
+          {
+           "id": "smiles_descriptors",
+           "params": {
+            "blocks": [
+             "rdkit2d",
+             "maccs",
+             "ecfp4"
+            ],
+            "ecfp_size": 1024
+           },
+           "version": 1
+          }
+         ],
+         [
+          "spectrum",
+          {
+           "id": "spectrum_basic",
+           "params": {},
+           "version": 1
+          }
+         ],
+         [
+          "group_context",
+          {
+           "id": "group_context",
+           "params": {
+            "n_top": 50
+           },
+           "version": 3
+          }
+         ]
+        ]
+       },
+       "version": 1
+      },
+      "final": {
+       "id": "auto_final",
+       "params": {},
+       "version": 1
+      },
+      "sampler": {
+       "id": "container_sample",
+       "params": {},
+       "version": 1
+      },
+      "validation": {
+       "id": "default_validation",
+       "params": {
+        "folds": 8,
+        "gap": false,
+        "keep_entities_apart": true,
+        "rare": "drop",
+        "rare_min_rows": 2,
+        "stop_fraction": null,
+        "temporal": "blocked"
+       },
+       "version": 2
+      },
+      "weighting": {
+       "id": "pass_or_resample",
+       "params": {},
+       "version": 1
+      }
+     },
+     "settings": {
+      "can_refit_full": true,
+      "fit_metric": "task",
+      "fits_at_predict": false,
+      "max_cells": null,
+      "max_classes": null,
+      "max_features": null,
+      "max_rows": null,
+      "problem_types": [
+       "binary",
+       "multiclass",
+       "regression"
+      ],
+      "refit_folds": true,
+      "remote": false,
+      "seed_param": "random_state",
+      "seed_per_child": false,
+      "state_growth": "none",
+      "uses_sample_weight": false,
+      "weights": [
+       {
+        "commit": "8ca5713576284cfe6676cb3d5d2ea21845dff19e",
+        "files": [
+         "v1.1/cls.ckpt",
+         "v1.1/reg.ckpt"
+        ],
+        "folder_env": "",
+        "refs": [
+         "main"
+        ],
+        "repo": "hachure-ai/Lattice-tiny",
+        "repo_type": "model"
+       }
+      ]
+     }
+    },
+    "frozen_on": "2026-12-31",
+    "note": "Use Lattice 1.1 Tiny with the first four ensemble members.",
+    "version": "2"
    }
   ]
  }
